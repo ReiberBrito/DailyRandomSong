@@ -1,9 +1,12 @@
 package com.Advent.Calendar.Service.Impl;
 
+import java.util.Scanner;
+
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.context.event.ApplicationReadyEvent;
-import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
+
+import com.Advent.Calendar.Model.Song;
+import com.Advent.Calendar.Service.SpotifyService;
 
 import se.michaelthelin.spotify.SpotifyApi;
 import se.michaelthelin.spotify.model_objects.credentials.ClientCredentials;
@@ -11,7 +14,7 @@ import se.michaelthelin.spotify.model_objects.specification.Paging;
 import se.michaelthelin.spotify.model_objects.specification.Track;
 
 @Service
-public class SpotifyServiceImpl {
+public class SpotifyServiceImpl implements SpotifyService {
 
     private final SpotifyApi spotifyApi;
 
@@ -36,10 +39,9 @@ public class SpotifyServiceImpl {
         }
     }
 
-    public void checkAPI(String artist, String title) {
-
-        System.out.println("Buscando en Spotify: Artista: " + artist + " | Canción: " + title);
-
+    @Override
+    public Song searchForOptions(String artist, String title, Scanner keyboard) {
+        
         try {
             authenticate();
 
@@ -53,34 +55,49 @@ public class SpotifyServiceImpl {
             Track[] tracks = result.getItems();
 
             if (tracks != null && tracks.length > 0) {
-                System.out.println("Canciones encontradas: " + tracks.length);
 
                 for (int i = 0; i < tracks.length; i++) {
                     Track track = tracks[i];
 
-                    System.out.println("Opción " + (i + 1) + ":");
-                    System.out.println("Título: " + track.getName());
-                    System.out.println("Artista: " + track.getArtists()[0].getName());
-                    System.out.println("Álbum: " + track.getAlbum().getName());
-                    System.out.println("Preview 30s: " + (track.getPreviewUrl() != null ? track.getPreviewUrl() : "No disponible"));
+                    String trackTitle = track.getName();
+                    String trackArtist = track.getArtists()[0].getName();
+                    String trackAlbum = track.getAlbum().getImages()[0].getUrl();
 
-                    if (track.getAlbum().getImages().length > 0) {
-                        System.out.println("Portada: " + track.getAlbum().getImages()[0].getUrl());
+                    System.out.println(
+                            (i + 1) + "- artist: " + trackArtist + " | title: " + trackTitle + " | albumCover: " + trackAlbum);
+                }
+                System.out.println("0- Omitir canción");
+
+                int choice = keyboard.nextInt();
+                keyboard.nextLine().trim();
+
+                if (choice > 0 && choice <= tracks.length) {
+
+                    Track selectedTrack = tracks[choice - 1];
+
+                    Song song = new Song();
+                    song.setArtist(selectedTrack.getArtists()[0].getName());
+                    song.setTitle(selectedTrack.getName());
+                    song.setAlbum(selectedTrack.getAlbum().getName());
+
+                    if (selectedTrack.getAlbum().getImages().length > 0) {
+                        song.setCoverURL(selectedTrack.getAlbum().getImages()[0].getUrl());
+                    }
+                    if (selectedTrack.getPreviewUrl() != null) {
+                        song.setPreviewURL(selectedTrack.getPreviewUrl());
                     }
 
+                    return song;
+                } else {
+                    System.out.println("Omitiendo canción.");
                 }
-            } else {
-                System.out.println("No se encontraron resultados en Spotify.");
 
             }
         } catch (Exception e) {
             System.err.println("Error al buscar en Spotify: " + e.getMessage());
         }
-    }
-
-    @EventListener (ApplicationReadyEvent.class)
-    public void checkSpotifyAPI() {
-        checkAPI("Tenso", "Malditos Malnacidos");
+        
+        return null;
     }
 
 }

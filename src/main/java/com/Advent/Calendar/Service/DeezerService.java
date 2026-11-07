@@ -14,6 +14,7 @@ public class DeezerService {
 
     private RestTemplate restTemplate = new RestTemplate();
 
+    @SuppressWarnings("deprecation")
     public Song searchForOptions(String artist, String title, Scanner keyboard) {
 
         String url = "https://api.deezer.com/search?q=" + artist + " " + title;
@@ -69,7 +70,7 @@ public class DeezerService {
         } catch (Exception e) {
             System.err.println("Error al consultar en Deezer: " + e.getMessage());
         }
-
+        
         return null;
     }
 
