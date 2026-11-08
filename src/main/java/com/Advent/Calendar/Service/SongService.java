@@ -14,4 +14,7 @@ public interface SongService {
 
     boolean existsByArtistAndTitle(String artist, String title);
 
+    Song getDailyRandomSong();
+
+    List <Song> getSongHistory();
 }
