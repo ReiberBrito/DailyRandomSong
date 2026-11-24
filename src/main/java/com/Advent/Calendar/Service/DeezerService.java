@@ -70,7 +70,7 @@ public class DeezerService {
         } catch (Exception e) {
             System.err.println("Error al consultar en Deezer: " + e.getMessage());
         }
-        
+
         return null;
     }
 

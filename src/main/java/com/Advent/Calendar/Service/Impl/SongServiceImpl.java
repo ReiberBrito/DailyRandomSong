@@ -24,16 +24,6 @@ public class SongServiceImpl implements SongService {
     }
 
     @Override
-    public List<Song> selectAllSongs() {
-        return repoSong.findAll();
-    }
-
-    @Override
-    public Song selectSongById(Long id) {
-        return repoSong.findById(id).orElse(null);
-    }
-
-    @Override
     public boolean existsByArtistAndTitle(String artist, String title) {
         return repoSong.existsByArtistAndTitle(artist, title);
     }

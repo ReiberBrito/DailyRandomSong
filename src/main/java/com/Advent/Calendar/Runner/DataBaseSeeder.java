@@ -38,7 +38,7 @@ public class DataBaseSeeder implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-
+        
         ClassPathResource resource = new ClassPathResource("playlist.txt");
         List<String> missingSongsDeezer = new ArrayList<>();
         List<String> missingSongsMain = new ArrayList<>();
@@ -122,7 +122,7 @@ public class DataBaseSeeder implements CommandLineRunner {
         }
 
         System.out.println("Proceso de búsqueda y guardado de canciones completado.");
-        System.exit(SpringApplication.exit(context, () -> 0));
+        //System.exit(SpringApplication.exit(context, () -> 0));
 
     }
 }

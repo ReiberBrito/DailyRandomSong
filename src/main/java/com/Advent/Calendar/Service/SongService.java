@@ -8,10 +8,6 @@ public interface SongService {
 
     Song saveSong(Song song);
 
-    List <Song> selectAllSongs();
-
-    Song selectSongById(Long id);
-
     boolean existsByArtistAndTitle(String artist, String title);
 
     Song getDailyRandomSong();

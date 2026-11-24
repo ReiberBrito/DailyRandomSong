@@ -16,4 +16,6 @@ public interface SongRepository extends JpaRepository<Song, Long> {
     Song findByDate(LocalDate date);
 
     List <Song> findByPlayedIsTrueOrderByDateDesc();
+
+    Song findByArtistIgnoreCaseAndTitleContainingIgnoreCase(String artist, String title);
 }
