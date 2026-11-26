@@ -18,7 +18,7 @@ import com.Advent.Calendar.Service.DeezerService;
 import com.Advent.Calendar.Service.SongService;
 import com.Advent.Calendar.Service.Impl.SpotifyServiceImpl;
 
-@Component
+//@Component
 public class DataBaseSeeder implements CommandLineRunner {
 
     private final SongService songService;

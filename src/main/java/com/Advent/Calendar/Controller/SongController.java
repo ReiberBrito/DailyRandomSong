@@ -3,6 +3,7 @@ package com.Advent.Calendar.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.Advent.Calendar.DTO.SongResponseDTO;
 import com.Advent.Calendar.Model.Song;
 import com.Advent.Calendar.Service.SongService;
 
@@ -22,8 +23,8 @@ public class SongController {
     }
 
     @GetMapping("/daily")
-    public ResponseEntity <Song> getDailyRandomSong() {
-        Song song = songService.getDailyRandomSong();
+    public ResponseEntity <SongResponseDTO> getDailyRandomSong() {
+        SongResponseDTO song = songService.getDailyRandomSong();
         if (song == null) {
             return ResponseEntity.notFound().build();
         } else {
@@ -32,7 +33,7 @@ public class SongController {
     }
 
     @GetMapping ("/history")
-    public ResponseEntity <List <Song>> getSongByDate(){
+    public ResponseEntity <List <SongResponseDTO>> getSongByDate(){
         return ResponseEntity.ok(songService.getSongHistory());
     }
 }

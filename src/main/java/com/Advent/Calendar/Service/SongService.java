@@ -2,6 +2,7 @@ package com.Advent.Calendar.Service;
 
 import java.util.List;
 
+import com.Advent.Calendar.DTO.SongResponseDTO;
 import com.Advent.Calendar.Model.Song;
 
 public interface SongService {
@@ -10,7 +11,7 @@ public interface SongService {
 
     boolean existsByArtistAndTitle(String artist, String title);
 
-    Song getDailyRandomSong();
+    SongResponseDTO getDailyRandomSong();
 
-    List <Song> getSongHistory();
+    List <SongResponseDTO> getSongHistory();
 }

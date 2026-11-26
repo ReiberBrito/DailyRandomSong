@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.Advent.Calendar.DTO.SongResponseDTO;
 import com.Advent.Calendar.Model.Song;
 import com.Advent.Calendar.Repository.SongRepository;
 import com.Advent.Calendar.Service.SongService;
@@ -16,6 +17,7 @@ public class SongServiceImpl implements SongService {
 
     public SongServiceImpl(SongRepository repoSong) {
         this.repoSong = repoSong;
+
     }
 
     @Override
@@ -29,12 +31,12 @@ public class SongServiceImpl implements SongService {
     }
 
     @Override
-    public Song getDailyRandomSong() {
+    public SongResponseDTO getDailyRandomSong() {
 
         Song savedSong = repoSong.findByDate(LocalDate.now());
 
         if (savedSong != null) {
-            return savedSong;
+            return convertToDTO(savedSong);
         }
 
         List<Song> songUnPlayed = repoSong.findAllByPlayedIsFalseAndCuriosityIsNotNull();
@@ -44,15 +46,32 @@ public class SongServiceImpl implements SongService {
             song.setPlayed(true);
             song.setDate(LocalDate.now());
             repoSong.save(song);
-            return song;
+            return convertToDTO(song);
         } else {
             return null;
         }
     }
 
     @Override
-    public List<Song> getSongHistory() {
-        return repoSong.findByPlayedIsTrueOrderByDateDesc();
+    public List<SongResponseDTO> getSongHistory() {
+        return repoSong.findByPlayedIsTrueOrderByDateDesc().stream()
+                .map(this::convertToDTO)
+                .collect(java.util.stream.Collectors.toList());
     }
 
+    private SongResponseDTO convertToDTO(Song song) {
+
+        if (song == null) return null;
+
+        SongResponseDTO dto = new SongResponseDTO();
+        dto.setTitle(song.getTitle());
+        dto.setArtist(song.getArtist());
+        dto.setAlbum(song.getAlbum());
+        dto.setCoverURL(song.getCoverURL());
+        dto.setPreviewURL(song.getPreviewURL());
+        dto.setDate(song.getDate());
+        dto.setCuriosity(song.getCuriosity().getCuriosity());
+
+        return dto;
+    }
 }
