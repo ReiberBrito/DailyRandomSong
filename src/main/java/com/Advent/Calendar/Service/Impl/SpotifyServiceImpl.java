@@ -83,10 +83,7 @@ public class SpotifyServiceImpl implements SpotifyService {
                     if (selectedTrack.getAlbum().getImages().length > 0) {
                         song.setCoverURL(selectedTrack.getAlbum().getImages()[0].getUrl());
                     }
-                    if (selectedTrack.getPreviewUrl() != null) {
-                        song.setPreviewURL(selectedTrack.getPreviewUrl());
-                    }
-
+                    
                     return song;
                 } else {
                     System.out.println("Omitiendo canción.");

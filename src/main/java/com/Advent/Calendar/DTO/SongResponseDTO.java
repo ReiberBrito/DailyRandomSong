@@ -4,26 +4,35 @@ import java.time.LocalDate;
 
 public class SongResponseDTO {
 
+    private Long id;
     private String title;
     private String artist;
     private String album;
     private String coverURL;
-    private String previewURL;
     private String curiosity;
     private LocalDate date;
     
     public SongResponseDTO() {
     }
 
-    public SongResponseDTO(String title, String artist, String album, String coverURL, String previewURL,
+    public SongResponseDTO(Long id, String title, String artist, String album, String coverURL,
             String curiosity, LocalDate date) {
+        this.id = id;
         this.title = title;
         this.artist = artist;
         this.album = album;
         this.coverURL = coverURL;
-        this.previewURL = previewURL;
+
         this.curiosity = curiosity;
         this.date = date;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getTitle() {
@@ -56,14 +65,6 @@ public class SongResponseDTO {
 
     public void setCoverURL(String coverURL) {
         this.coverURL = coverURL;
-    }
-
-    public String getPreviewURL() {
-        return previewURL;
-    }
-
-    public void setPreviewURL(String previewURL) {
-        this.previewURL = previewURL;
     }
 
     public String getCuriosity() {

@@ -14,4 +14,6 @@ public interface SongService {
     SongResponseDTO getDailyRandomSong();
 
     List <SongResponseDTO> getSongHistory();
+
+    String getSongPreviewURL(Long id);
 }

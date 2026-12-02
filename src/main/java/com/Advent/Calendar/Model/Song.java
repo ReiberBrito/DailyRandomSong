@@ -32,9 +32,6 @@ public class Song {
     @Column (name = "coverURL", length = 500)
     private String coverURL;
 
-    @Column (name = "previewURL", length = 500)
-    private String previewURL;
-
     @Column (name = "played", nullable = false)
     private boolean played = false;
 
@@ -44,14 +41,13 @@ public class Song {
     @OneToOne (mappedBy = "song", cascade = CascadeType.ALL)
     private Curiosity curiosity;
 
-    public Song(Long id, String title, String artist, String album, String coverURL, String previewURL, boolean played,
+    public Song(Long id, String title, String artist, String album, String coverURL, boolean played,
             LocalDate date, Curiosity curiosity) {
         this.id = id;
         this.title = title;
         this.artist = artist;
         this.album = album;
         this.coverURL = coverURL;
-        this.previewURL = previewURL;
         this.played = played;
         this.date = date;
         this.curiosity = curiosity;
@@ -122,14 +118,6 @@ public class Song {
 
     public void setCoverURL(String coverURL) {
         this.coverURL = coverURL;
-    }
-
-    public String getPreviewURL() {
-        return previewURL;
-    }
-
-    public void setPreviewURL(String previewURL) {
-        this.previewURL = previewURL;
     }
 
 }

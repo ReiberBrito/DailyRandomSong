@@ -7,7 +7,6 @@ import java.util.List;
 
 import org.springframework.context.ApplicationContext;
 import org.springframework.boot.CommandLineRunner;
-import org.springframework.boot.SpringApplication;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 
@@ -21,12 +20,10 @@ public class CuriositySeeder implements CommandLineRunner {
 
     private final SongRepository songRepository;
     private final CuriosityRepository curiosityRepository;
-    private final ApplicationContext context;
 
     public CuriositySeeder(SongRepository songRepository, CuriosityRepository curiosityRepository, ApplicationContext context) {
         this.songRepository = songRepository;
         this.curiosityRepository = curiosityRepository;
-        this.context = context;
     }
 
     @Override
@@ -85,8 +82,6 @@ public class CuriositySeeder implements CommandLineRunner {
         System.out.println("Canciones faltantes: " + missingSongs.size());
         System.out.println(missingSongs);
         System.out.println("Proceso de asociación de curiosidades finalizado.");
-        //System.exit(SpringApplication.exit(context, () -> 0));
-
     }
 
 }

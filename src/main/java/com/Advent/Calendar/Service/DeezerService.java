@@ -58,9 +58,6 @@ public class DeezerService {
                     if (itemSelect.has("album") && itemSelect.get("album").hasNonNull("cover_xl")) {
                         song.setCoverURL(itemSelect.get("album").get("cover_xl").asText());
                     }
-                    if (itemSelect.hasNonNull("preview")) {
-                        song.setPreviewURL(itemSelect.get("preview").asText());
-                    }
 
                     return song;
                 }
@@ -74,4 +71,60 @@ public class DeezerService {
         return null;
     }
 
+    @SuppressWarnings("deprecation")
+    public String searchingPreviewUrl(String artist, String title, String album) {
+        String url = "https://api.deezer.com/search?q={query}";
+        String query = artist + " " + title;
+
+        try {
+            JsonNode response = this.restTemplate.getForObject(url, JsonNode.class, query);
+
+            if (response != null && response.has("data") && response.get("data").size() > 0) {
+
+                JsonNode results = response.get("data");
+                String bestPreviewUrl = null;
+
+                for (JsonNode item : results) {
+
+                    if (!item.hasNonNull("preview") || item.get("preview").asText().isEmpty()) {
+                        continue; // Skip items without a valid preview URL
+                    }
+
+                    String apiTitle = item.has("title") ? item.get("title").asText() : "";
+                    String apiArtist = (item.has("artist") && item.get("artist").has("name"))
+                            ? item.get("artist").get("name").asText() : "";
+                    String apiAlbum = (item.has("album") && item.get("album").has("title"))
+                            ? item.get("album").get("title").asText() : "";
+
+                    if (isTheSameSong(title, apiTitle) && isTheSameSong(artist, apiArtist)) {
+
+                        if (album != null && isTheSameSong(album, apiAlbum)) {
+                            System.out.println("Coincidencia exacta para: " + artist + " - " + title + " (Álbum: " + album + ")");
+                            return item.get("preview").asText();
+                        }
+
+                        if (bestPreviewUrl == null) {
+                            bestPreviewUrl = item.get("preview").asText();
+                        }
+                    }
+                }
+
+                if (bestPreviewUrl != null) {
+                    System.out.println("Coincidencia aproximada para: " + artist + " - " + title);
+                    return bestPreviewUrl;
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("Error al consultar Deezer para " + artist + " - " + title + ": " + e.getMessage());
+        }
+
+        return null; // Si no hay resultados o la canción no tiene muestra de audio
+    }
+
+    private boolean isTheSameSong(String originalString, String apiString) {
+        String cleanOriginal = originalString.toLowerCase().trim();
+        String cleanApi = apiString.toLowerCase().trim();
+
+        return cleanApi.contains(cleanOriginal) || cleanOriginal.contains(cleanApi);
+    }
 }
