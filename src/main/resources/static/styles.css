@@ -1,0 +1,160 @@
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: 'Consolas', Consolas, sans-serif;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    transition: background 1s ease;
+}
+
+#main-container {
+    position: relative;
+    width: 800px;
+    height: 700px;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 35px;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+}
+
+#winamp-container {
+    flex: 0 0 auto;
+    position: absolute;
+    top: 45px;
+    left: 200px;
+    height: 320px;
+}
+
+#song-details {
+    width: 800px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+#cover-container {
+    position: absolute;
+    top: 130px;
+    right: 85px;
+    width: 220px;
+    height: 220px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+    margin-bottom: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+#cover-album {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#metadata-box {
+    position: absolute;
+    top: 30px;
+    right: 60px;
+    width: 350px;
+    height: 320px;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+#metadata-box h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    color: #c1a530;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+}
+
+#metadata-box p {
+    margin: 4px 0;
+    font-size: 1.0rem;
+    color: #e0e0e0;
+}
+
+#curiosity-box {
+    position: absolute;
+    top: 450px;
+    left: 30px;
+    width: 790px;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-sizing: border-box;
+}
+
+#curiosity-box h4 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    color: #ffcc008f;
+    font-size: 1.2rem;
+}
+
+#curiosity-text {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: #dddddd;
+}
+
+#webamp #title-bar,
+#webamp .title-bar,
+#webamp .window-header,
+#webamp #playlist-window .playlist-top-bar {
+    pointer-events: none !important;
+    user-select: default !important;
+}
+
+@media (max-width: 768px) {
+
+    #main-container {
+        width: 90%;
+        height: auto;
+        flex-direction: column;
+        align-items: center;
+        padding: 15px;
+    }
+
+    #winamp-container {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        width: 275px !important;
+        height: 320px !important;
+        margin-bottom: 20px !important;
+    }
+
+    #cover-container,
+    #metadata-box,
+    #curiosity-box,
+    #song-details {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        width: 100% !important;
+        max-width: 300px;
+        margin-bottom: 15px;
+    }
+
+    #cover-container {
+        height: 200px;
+    }
+}

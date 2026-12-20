@@ -4,38 +4,37 @@
 <head>
     <meta charset="UTF-8">
     <title> DailyRandomSong </title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/webamp@1.4.2/built/webamp.bundle.min.js"></script>
 </head>
 
 <body>
 
-    <main id="player">
-        <div id="cover-container">
-            <img id="cover-album" src="" alt="Portada del álbum">
+    <div id="main-container">
+
+        <div id="winamp-container"></div>
+
+        <div id="song-details">
+
+            <div id="cover-container">
+                <img id="cover-album" src="" alt="Portada del álbum">
+            </div>
+
+            <div id="metadata-box">
+                <h3 id="song-title-text">Cargando canción...</h3>
+                <p id="song-artist-text">Artista</p>
+                <p id="song-album-text">Álbum</p>
+            </div>
+
+            <div id="curiosity-box">
+                <h4>¿Sabías que...?</h4>
+                <p id="curiosity-text">Cargando curiosidad...</p>
+            </div>
+
         </div>
 
-        <div id="lcd-screen">
-            <h1 id="song-title">Cargando canción...</h1>
-            <h2 id="song-artist">Artista</h2>
-            <h3 id="song-album">Álbum</h3>
-        </div>
-
-        <div id="controls">
-            <button id="btn-play">Reproducir</button>
-        </div>
-
-        <div id="curiosity-box">
-            <h4>¿Sabías que...?</h4>
-            <p id="curiosity-text">Cargando curiosidad...</p>
-        </div>
-
-        <div id="playlist-box">
-            <h4>Historial</h4>
-            <ul id="playlist-list">
-                <!-- Aquí se llenará la lista de canciones reproducidas -->
-            </ul>
-        </div>
-    </main>
-
+    </div>
+    
     <script src="app.js"></script>
 
 </body>
