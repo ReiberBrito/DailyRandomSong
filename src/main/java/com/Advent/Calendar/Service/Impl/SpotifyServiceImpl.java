@@ -63,10 +63,9 @@ public class SpotifyServiceImpl implements SpotifyService {
                     String trackArtist = track.getArtists()[0].getName();
                     String trackAlbum = track.getAlbum().getImages()[0].getUrl();
 
-                    System.out.println(
-                            (i + 1) + "- artist: " + trackArtist + " | title: " + trackTitle + " | albumCover: " + trackAlbum);
+                    //System.out.println((i + 1) + "- artist: " + trackArtist + " | title: " + trackTitle + " | albumCover: " + trackAlbum);
                 }
-                System.out.println("0- Omitir canción");
+                //System.out.println("0- Omitir canción");
 
                 int choice = keyboard.nextInt();
                 keyboard.nextLine().trim();

@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <title> DailyRandomSong </title>
+    <link rel="icon" href="icons/favIconGold.png" type="favicon">
     <link rel="stylesheet" href="styles.css">
     <script src="https://unpkg.com/webamp@1.4.2/built/webamp.bundle.min.js"></script>
 </head>
@@ -11,6 +12,33 @@
 <body>
 
     <div id="main-container">
+
+        <!-- Botones en la esquina superior derecha -->
+        <div id="top-buttons">
+            <button id="btn-info" class="corner-btn" title="Acerca de DailyRandomSong" aria-label="Información">
+                <img src="icons\infoIconFull.png" alt="Información" class="btn-icon">
+            </button>
+            <button id="btn-history" class="corner-btn" title="Canciones anteriores" aria-label="Canciones anteriores">
+                <img src="icons\calendarIconFull.png" alt="Calendario" class="btn-icon">
+            </button>
+        </div>
+
+        <!-- Panel informativo -->
+        <div id="info-panel" class="side-panel hidden">
+            <h3>Acerca de DailyRandomSong</h3>
+            <p>DailyRandomSong es una página de difusión y recomendación musical que nació de una idea, una curiosidad,
+                un desafío y un gusto personal. Se invita a todo usuario a escuchar la vista previa mientras se lee una
+                curiosidad o anécdota relacionada, ya sea motivado por la música o por lo leído; quizás alguna canción
+                termine en una playlist en tu plataforma de streaming favorita.</p>
+            <p class="note">Nota: El reproductor Winamp tiene los botones necesarios para la experiencia promedio, así
+                que no deberían haber problemas si quieres pausar, pasar o empezar a reproducir un preview.</p>
+        </div>
+
+        <!-- Panel de canciones anteriores -->
+        <div id="history-panel" class="side-panel hidden">
+            <h3>Canciones anteriores</h3>
+            <div id="history-list"></div>
+        </div>
 
         <div id="winamp-container"></div>
 
@@ -26,15 +54,24 @@
                 <p id="song-album-text">Álbum</p>
             </div>
 
-            <div id="curiosity-box">
-                <h4>¿Sabías que...?</h4>
-                <p id="curiosity-text">Cargando curiosidad...</p>
-            </div>
+        </div>
 
+        <div id="curiosity-box">
+            <h4>¿Sabías que...?</h4>
+            <p id="curiosity-text">Cargando curiosidad...</p>
         </div>
 
     </div>
-    
+
+    <footer id="site-footer">
+        <p>DailyRandomSong &mdash; Todos los derechos reservados</p>
+        <p class="footer-author">Creado por <strong>Reiber Brito</strong></p>
+        <p class="footer-year">2026 &mdash; 2027</p>
+        <p class="footer-links">
+            <a href="#" target="_blank" rel="noopener noreferrer">Ver en GitHub</a>
+        </p>
+    </footer>
+
     <script src="app.js"></script>
 
 </body>

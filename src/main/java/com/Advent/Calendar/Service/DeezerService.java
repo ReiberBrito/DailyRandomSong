@@ -36,11 +36,10 @@ public class DeezerService {
                     String artista = item.get("artist").get("name").asText();
                     String albumCover = item.get("album").get("cover_xl").asText();
 
-                    System.out.println(
-                            (i + 1) + "- artist: " + artista + " | title: " + titulo + " | albumCover: " + albumCover);
+                    // System.out.println((i + 1) + "- artist: " + artista + " | title: " + titulo + " | albumCover: " + albumCover);
                 }
 
-                System.out.println("0- Omitir canción");
+                // System.out.println("0- Omitir canción");
 
                 int choice = keyboard.nextInt();
                 keyboard.nextLine().trim();
@@ -87,7 +86,7 @@ public class DeezerService {
                 for (JsonNode item : results) {
 
                     if (!item.hasNonNull("preview") || item.get("preview").asText().isEmpty()) {
-                        continue; // Skip items without a valid preview URL
+                        continue;
                     }
 
                     String apiTitle = item.has("title") ? item.get("title").asText() : "";
@@ -99,7 +98,7 @@ public class DeezerService {
                     if (isTheSameSong(title, apiTitle) && isTheSameSong(artist, apiArtist)) {
 
                         if (album != null && isTheSameSong(album, apiAlbum)) {
-                            System.out.println("Coincidencia exacta para: " + artist + " - " + title + " (Álbum: " + album + ")");
+                            // System.out.println("Coincidencia exacta para: " + artist + " - " + title + " (Álbum: " + album + ")");
                             return item.get("preview").asText();
                         }
 
@@ -110,7 +109,7 @@ public class DeezerService {
                 }
 
                 if (bestPreviewUrl != null) {
-                    System.out.println("Coincidencia aproximada para: " + artist + " - " + title);
+                    // System.out.println("Coincidencia aproximada para: " + artist + " - " + title);
                     return bestPreviewUrl;
                 }
             }
@@ -118,7 +117,7 @@ public class DeezerService {
             System.err.println("Error al consultar Deezer para " + artist + " - " + title + ": " + e.getMessage());
         }
 
-        return null; // Si no hay resultados o la canción no tiene muestra de audio
+        return null;
     }
 
     private boolean isTheSameSong(String originalString, String apiString) {
