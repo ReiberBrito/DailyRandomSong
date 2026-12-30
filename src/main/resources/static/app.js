@@ -1,4 +1,4 @@
-const API_URL = 'https://dailyrandomsong.onrender.com/';
+const API_URL = '/api/songs';
 
 let audio = null;
 let actualSong = null;
