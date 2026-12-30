@@ -34,4 +34,4 @@ El backend (Java, Spring Boot, MySQL, lógica de negocio y consultas a APIs) fue
 
 1. Clona el repositorio:
    ```bash
-   git clone https://github.com/ReiberSmith/DailyRandomSong.git
+   git clone https://github.com/ReiberBrito/DailyRandomSong.git
