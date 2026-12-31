@@ -109,8 +109,8 @@ async function startingApp() {
     if (!usarCache) {
         try {
             const [answerDaily, answerHistory] = await Promise.all([
-                fetch(`${API_URL}/daily`),
-                fetch(`${API_URL}/history`)
+                fetch(`${API_URL}/daily`, {cache: `no-store`}),
+                fetch(`${API_URL}/history`, {cache: `no-store`})
             ]);
 
             song = await answerDaily.json();
